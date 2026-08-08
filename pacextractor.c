@@ -43,9 +43,9 @@ void getString(int16_t* baseString, char* resString) {
         *resString = 0xFF & *baseString;
         resString++;
         baseString++;
-        if(++length > 256)
+        if(++length >= 255)
             break;
-    } while(baseString > 0);
+    } while(*baseString != 0);
     *resString = 0;
 }
 
